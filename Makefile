@@ -381,10 +381,14 @@ build-man-html-pandoc:
 
 build-sitemap:
 
+	_DOMAIN="$(_DOMAIN)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _DOMAIN="$(_GHPAGES_DOMAIN)"; \
+	fi; \
 	mksitemap \
 	  -v \
 	  --domain \
-	  "$(_DOMAIN)" \
+	  "$${_DOMAIN)}" \
 	  "$(BUILD_DIR)" \
 	  "$(BUILD_DIR)/sitemap.xml"
 
