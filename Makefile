@@ -46,14 +46,6 @@ DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 BUILD_DIR=build
 
-MAN_FILES=\
-  $(wildcard \
-      *.1.rst)
-
-DOCS_FILES=\
-  $(wildcard \
-      *.md)
-
 _INSTALL_FILE=\
   install \
     -vDm644
@@ -63,6 +55,15 @@ _INSTALL_EXE=\
 _INSTALL_DIR=\
   install \
     -vdm755
+
+MAN_FILES=\
+  $(wildcard \
+      *.1.rst)
+
+DOCS_FILES=\
+  $(wildcard \
+      *.md)
+
 
 all: build-man
 
