@@ -2,7 +2,7 @@
 
 #    -----------------------------------------------------
 #    Copyright © 2024, 2025, 2026, 2027
-#              Pellegrino Prevete
+#                Pellegrino Prevete
 #
 #    All rights reserved
 #    -----------------------------------------------------
@@ -34,7 +34,8 @@ _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _DATA_DOMAIN ?= $(_PROJECT).data.$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
-_GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
+_GHPAGES_DOMAIN ?= $(_GITHUB_NS).github.io
+_GHPAGES_HTTP_URL ?= https://$(_GHPAGES_DOMAIN)/$(_PROJECT)-$(_DATA_TYPE)
 _GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
 _HTTP_URL ?= https://$(_DOMAIN)
 _DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
@@ -45,14 +46,6 @@ DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
 MAN_DIR?=$(DESTDIR)$(PREFIX)/share/man
 BUILD_DIR=build
 
-MAN_FILES=\
-  $(wildcard \
-      *.1.rst)
-
-DOCS_FILES=\
-  $(wildcard \
-      *.md)
-
 _INSTALL_FILE=\
   install \
     -vDm644
@@ -62,6 +55,15 @@ _INSTALL_EXE=\
 _INSTALL_DIR=\
   install \
     -vdm755
+
+MAN_FILES=\
+  $(wildcard \
+      *.1.rst)
+
+DOCS_FILES=\
+  $(wildcard \
+      *.md)
+
 
 all: build-man
 
@@ -114,10 +116,13 @@ gh-pages:
 	true; \
 	make \
 	  build-man-html; \
+	make \
+	  build-sitemap; \
 	cd \
 	  "$(BUILD_DIR)"; \
 	git \
 	  add \
+	    *"sitemap.xml" \
 	    *".html"; \
 	git \
  	  commit \
@@ -142,6 +147,7 @@ build-man:
 	_HTTP_URL="$(_HTTP_URL)"; \
 	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _DOMAIN="$(_GHPAGES_DOMAIN)"; \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
@@ -373,6 +379,19 @@ build-man-html-pandoc:
 	  -vrf \
 	  "$${PWD}/AUTHORS.temp.html" \
 	  "$${PWD}/index.temp.html"
+
+build-sitemap:
+
+	_DOMAIN="$(_DOMAIN)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _DOMAIN="$(_GHPAGES_DOMAIN)"; \
+	fi; \
+	mksitemap \
+	  -v \
+	  --domain \
+	  "$${_DOMAIN}" \
+	  "$(BUILD_DIR)" \
+	  "$(BUILD_DIR)/sitemap.xml"
 
 install-doc:
 
