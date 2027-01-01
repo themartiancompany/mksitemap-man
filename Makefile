@@ -114,6 +114,8 @@ gh-pages:
 	true; \
 	make \
 	  build-man-html; \
+	make \
+	  build-sitemap; \
 	cd \
 	  "$(BUILD_DIR)"; \
 	git \
@@ -373,6 +375,11 @@ build-man-html-pandoc:
 	  -vrf \
 	  "$${PWD}/AUTHORS.temp.html" \
 	  "$${PWD}/index.temp.html"
+
+build-sitemap:
+
+	# mksitemap \
+	#   ""
 
 install-doc:
 
