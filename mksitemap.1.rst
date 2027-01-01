@@ -45,10 +45,7 @@ Creates sitemaps
 Synopsis
 ========
 
-:command:`mksitemap`
-  *[options]*
-  *input-directory*
-  *output-file*
+:command:`mksitemap` *[options]* *input-directory* *output-file*
 
 Description
 ===========
