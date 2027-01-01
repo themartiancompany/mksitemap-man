@@ -70,6 +70,12 @@ Arguments
 Options
 =========
 
+-p, --parent
+
+  Creates parent directory if it doesn't
+  exist.
+
+
 -h, --help
 
   Displays help message.
