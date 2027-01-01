@@ -388,7 +388,7 @@ build-sitemap:
 	mksitemap \
 	  -v \
 	  --domain \
-	  "$${_DOMAIN)}" \
+	  "$${_DOMAIN}" \
 	  "$(BUILD_DIR)" \
 	  "$(BUILD_DIR)/sitemap.xml"
 
