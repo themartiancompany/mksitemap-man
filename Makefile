@@ -378,8 +378,12 @@ build-man-html-pandoc:
 
 build-sitemap:
 
-	# mksitemap \
-	#   ""
+	mksitemap \
+	  -v \
+	  --domain \
+	  "$(_DOMAIN)" \
+	  "$(BUILD_DIR)" \
+	  "$(BUILD_DIR)/sitemap.xml"	
 
 install-doc:
 
