@@ -34,7 +34,8 @@ _DOMAIN_ROOT ?= humaninstrumentalityproject.org
 _DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _DATA_DOMAIN ?= $(_PROJECT).data.$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
-_GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
+_GHPAGES_DOMAIN ?= $(_GITHUB_NS).github.io
+_GHPAGES_HTTP_URL ?= https://$(_GHPAGES_DOMAIN)/$(_PROJECT)-$(_DATA_TYPE)
 _GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
 _HTTP_URL ?= https://$(_DOMAIN)
 _DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
@@ -145,6 +146,7 @@ build-man:
 	_HTTP_URL="$(_HTTP_URL)"; \
 	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
+	  _DOMAIN="$(_GHPAGES_DOMAIN)"; \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
