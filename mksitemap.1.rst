@@ -70,6 +70,11 @@ Arguments
 Options
 =========
 
+-d target-domain, --domain target
+
+  Target internet domain.
+
+
 -p, --parent
 
   Creates parent directory if it doesn't
