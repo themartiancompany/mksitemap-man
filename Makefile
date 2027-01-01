@@ -94,8 +94,8 @@ gh-pages:
 	  init \
 	    "$(BUILD_DIR)" \
 	    --initial-branch \
-	    --object-format="sha256" \
-	      "gh-pages" || \
+	      "gh-pages" \
+	    --object-format="sha256" || \
 	true; \
 	git \
 	  -C \
