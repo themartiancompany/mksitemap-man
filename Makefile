@@ -120,6 +120,7 @@ gh-pages:
 	  "$(BUILD_DIR)"; \
 	git \
 	  add \
+	    *"sitemap.xml" \
 	    *".html"; \
 	git \
  	  commit \
