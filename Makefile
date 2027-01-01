@@ -2,7 +2,7 @@
 
 #    -----------------------------------------------------
 #    Copyright © 2024, 2025, 2026, 2027
-#              Pellegrino Prevete
+#                Pellegrino Prevete
 #
 #    All rights reserved
 #    -----------------------------------------------------
@@ -383,7 +383,7 @@ build-sitemap:
 	  --domain \
 	  "$(_DOMAIN)" \
 	  "$(BUILD_DIR)" \
-	  "$(BUILD_DIR)/sitemap.xml"	
+	  "$(BUILD_DIR)/sitemap.xml"
 
 install-doc:
 
